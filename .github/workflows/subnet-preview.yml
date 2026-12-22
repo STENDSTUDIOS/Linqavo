@@ -24,12 +24,17 @@ jobs:
       - name: Verify opt-in and default isolation
         working-directory: wg
         run: go test . -run '^Test(DestinationIsolation|PrivateSubnetOptIn)$' -count=1
-      - uses: android-actions/setup-android@v3
       - name: Prepare Android toolchain
         run: |
-          sdkmanager --install "platforms;android-37" "ndk;27.0.12077973"
-          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.0.12077973" >> "$GITHUB_ENV"
-          echo "ANDROID_NDK_LATEST_HOME=$ANDROID_HOME/ndk/27.0.12077973" >> "$GITHUB_ENV"
+          sdk="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$manager"
+          yes | "$manager" --sdk_root="$sdk" --licenses > /dev/null
+          "$manager" --sdk_root="$sdk" --install "platforms;android-37" "ndk;27.0.12077973"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$sdk/ndk/27.0.12077973" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_LATEST_HOME=$sdk/ndk/27.0.12077973" >> "$GITHUB_ENV"
       - name: Build native Go forwarder
         run: bash scripts/build-wg-aar.sh
       - name: Compile signed debug APK
