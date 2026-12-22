@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
-    <LinqavoVersion>1.2.0</LinqavoVersion>
-    <LinqavoVersionCode>21101202</LinqavoVersionCode>
-    <LinqavoAssemblyVersion>1.2.0.0</LinqavoAssemblyVersion>
+    <LinqavoVersion>1.2.1</LinqavoVersion>
+    <LinqavoVersionCode>21101203</LinqavoVersionCode>
+    <LinqavoAssemblyVersion>1.2.1.0</LinqavoAssemblyVersion>
   </PropertyGroup>
 </Project>

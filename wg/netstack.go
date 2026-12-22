@@ -85,6 +85,8 @@ type netTun struct {
 	presenceTotal       int
 	budget              flowBudget
 	allowPrivateForTest bool
+	// Immutable for a sharing session; stop before changing the preference.
+	allowPrivateSubnets bool
 	stack               *stack.Stack
 	endpoint            *channel.Endpoint
 	events              chan tun.Event
@@ -105,7 +107,7 @@ func (d *netTun) dial(network, address string) (net.Conn, error) {
 	return d.dialContext(context.Background(), network, address)
 }
 func (d *netTun) dialContext(ctx context.Context, network, address string) (net.Conn, error) {
-	if !d.allowPrivateForTest && !allowedDestination(address) {
+	if !d.allowPrivateForTest && !allowedDestinationWithPrivateSubnets(address, d.allowPrivateSubnets) {
 		return nil, fmt.Errorf("destination blocked by isolation policy")
 	}
 	return (&net.Dialer{Timeout: dialTimeout}).DialContext(ctx, network, address)

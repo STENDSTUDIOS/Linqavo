@@ -29,18 +29,48 @@ func publicDestination(ip netip.Addr) bool {
 	return true
 }
 
+// The opt-in only covers ordinary RFC1918 networks and CGNAT (including Tailscale).
+// Never permit the Linqavo tunnel itself, loopback, link-local, multicast or IPv6.
+var privateRouteRanges = []netip.Prefix{
+	netip.MustParsePrefix("10.0.0.0/8"),
+	netip.MustParsePrefix("172.16.0.0/12"),
+	netip.MustParsePrefix("192.168.0.0/16"),
+	netip.MustParsePrefix("100.64.0.0/10"),
+}
+var peerTunnelRange = netip.MustParsePrefix("10.13.37.0/24")
+
+func privateRouteDestination(ip netip.Addr) bool {
+	if !ip.Is4() || !ip.IsGlobalUnicast() || peerTunnelRange.Contains(ip) {
+		return false
+	}
+	for _, prefix := range privateRouteRanges {
+		if prefix.Contains(ip) {
+			return true
+		}
+	}
+	return false
+}
+
+func destinationPermitted(ip netip.Addr, allowPrivateSubnets bool) bool {
+	return publicDestination(ip) || (allowPrivateSubnets && privateRouteDestination(ip))
+}
+
 func allowedDestination(address string) bool {
+	return allowedDestinationWithPrivateSubnets(address, false)
+}
+
+func allowedDestinationWithPrivateSubnets(address string, allowPrivateSubnets bool) bool {
 	host, port, err := net.SplitHostPort(address)
 	if err != nil || port == "0" {
 		return false
 	}
 	ip, err := netip.ParseAddr(host)
-	if err != nil || !publicDestination(ip) {
+	if err != nil || !destinationPermitted(ip, allowPrivateSubnets) {
 		return false
 	}
 	local, err := net.InterfaceAddrs()
 	// Android may deny netlink interface enumeration. The mandatory special/
-	// private address policy above still applies; public self-address exclusion
+	// destination policy above still applies; self-address exclusion
 	// is best effort until platform-provided address updates are available.
 	if err != nil {
 		return true

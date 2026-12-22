@@ -105,7 +105,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "io.relay.fork"
+        applicationId = "io.relay.fork.subnets"
         minSdk = 26
         targetSdk = 37
         versionCode = relayVersionCode

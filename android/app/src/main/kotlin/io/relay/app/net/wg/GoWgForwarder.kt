@@ -50,10 +50,19 @@ class GoWgForwarder : WgForwarder {
     }
 
     @Synchronized
-    override fun start(config: String) {
+    override fun start(config: String) = start(config, false)
+
+    @Synchronized
+    override fun start(config: String, allowPrivateSubnets: Boolean) {
         lastPeers = emptyList()
         try {
-            startEndpoint.invoke(null, config)
+            if (allowPrivateSubnets) {
+                Class.forName(NATIVE_CLASS).getMethod(
+                    "startEndpointWithPrivateSubnets", String::class.java, Boolean::class.javaPrimitiveType,
+                ).invoke(null, config, true)
+            } else {
+                startEndpoint.invoke(null, config)
+            }
         } catch (e: Throwable) {
             // Reflection wraps whatever Go returned; the cause is the message
             // worth showing, and the wrapper says nothing useful.

@@ -11,6 +11,25 @@ import org.junit.runner.RunWith
 /** Exercises restored preferences without starting a service or changing device routes. */
 @RunWith(AndroidJUnit4::class)
 class DirectForwardingSettingsTest {
+    @Test fun privateSubnetPreferenceDefaultsOffAndPersists() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val isolated = object : android.content.ContextWrapper(context) {
+            override fun getSharedPreferences(name: String, mode: Int) =
+                super.getSharedPreferences("private-subnet-test-$name", mode)
+        }
+        val prefs = isolated.getSharedPreferences("relay", Context.MODE_PRIVATE)
+        try {
+            assertTrue(prefs.edit().clear().commit())
+            assertFalse(Settings(isolated).allowPrivateSubnets)
+            Settings(isolated).allowPrivateSubnets = true
+            assertTrue(Settings(isolated).allowPrivateSubnets)
+            Settings(isolated).allowPrivateSubnets = false
+            assertFalse(Settings(isolated).allowPrivateSubnets)
+        } finally {
+            assertTrue(prefs.edit().clear().commit())
+        }
+    }
+
     @Test fun staleProxyPreferencesAreRemovedWithoutLosingOtherSettings() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         // A separate preference namespace avoids changing the installed app's settings.

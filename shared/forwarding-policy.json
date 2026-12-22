@@ -5,6 +5,7 @@
   "vpnRequired": false,
   "forwardedProtocols": ["tcp", "udp", "dns-over-tcp", "dns-over-udp"],
   "maximumIndependentPeers": 3,
+  "privateSubnetRouting": {"default": false, "scope": "sharing-session", "ranges": ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "100.64.0.0/10"], "excludedTunnel": "10.13.37.0/24"},
   "security": {
     "enrollmentProtocol": 2,
     "transport": "wireguard",

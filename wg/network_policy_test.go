@@ -18,6 +18,25 @@ func TestDestinationIsolation(t *testing.T) {
 		}
 	}
 }
+func TestPrivateSubnetOptIn(t *testing.T) {
+	for _, ip := range []string{"10.1.2.3", "172.16.1.5", "192.168.1.170", "100.64.5.8", "100.127.255.254"} {
+		addr := netip.MustParseAddr(ip)
+		if destinationPermitted(addr, false) || !destinationPermitted(addr, true) {
+			t.Errorf("opt-in did not control %s", ip)
+		}
+	}
+	for _, ip := range []string{"127.0.0.1", "10.13.37.1", "10.13.37.2", "169.254.1.1", "224.0.0.1", "192.0.0.1", "198.18.0.1", "0.1.2.3", "::1", "fc00::1"} {
+		if destinationPermitted(netip.MustParseAddr(ip), true) {
+			t.Errorf("special or peer destination allowed: %s", ip)
+		}
+	}
+	for _, enabled := range []bool{false, true} {
+		if !destinationPermitted(netip.MustParseAddr("1.1.1.1"), enabled) {
+			t.Fatal("public internet was blocked")
+		}
+	}
+}
+
 func TestFlowLimitsAndRevocation(t *testing.T) {
 	var b flowBudget
 	var leases []*flowLease

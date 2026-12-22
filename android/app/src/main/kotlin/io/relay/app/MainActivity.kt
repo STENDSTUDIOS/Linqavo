@@ -94,6 +94,7 @@ class MainActivity : ComponentActivity() {
                         }
                     }
                     val maximumClients by viewModel.maximumClients.collectAsState()
+                    val allowPrivateSubnets by viewModel.allowPrivateSubnets.collectAsState()
                     val enrollmentFingerprint by ConnectionRepository.enrollmentFingerprint.collectAsState()
                     val managementSession by ConnectionRepository.managementSession.collectAsState()
                     val batteryExempt by viewModel.batteryExempt.collectAsState()
@@ -253,6 +254,8 @@ class MainActivity : ComponentActivity() {
                         peers = peers,
                         maximumClients = maximumClients,
                         onSetMaximumClients = viewModel::setMaximumClients,
+                        allowPrivateSubnets = allowPrivateSubnets,
+                        onSetAllowPrivateSubnets = viewModel::setAllowPrivateSubnets,
                         onPeerAction = viewModel::peerAction,
                         pendingPeerActions = pendingPeerActions,
                         enrollmentFingerprint = enrollmentFingerprint,

@@ -142,6 +142,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         settings.maximumClients = value
         _maximumClients.value = value
     }
+    private val _allowPrivateSubnets = MutableStateFlow(settings.allowPrivateSubnets)
+    val allowPrivateSubnets: StateFlow<Boolean> = _allowPrivateSubnets
+    fun setAllowPrivateSubnets(value: Boolean) {
+        if (state.value !is ConnectionState.Idle && state.value !is ConnectionState.Error) return
+        settings.allowPrivateSubnets = value
+        _allowPrivateSubnets.value = value
+    }
     fun peerAction(request: io.relay.app.core.PeerActionRequest) = SharingService.peerAction(getApplication(), request)
 
     /**

@@ -94,6 +94,10 @@ type Endpoint struct {
 // way wg(8) takes it, so there is one source of truth for it rather than two
 // that can disagree.
 func Start(ipcConfig string) (*Endpoint, error) {
+	return startWithPrivateSubnets(ipcConfig, false)
+}
+
+func startWithPrivateSubnets(ipcConfig string, allowPrivateSubnets bool) (*Endpoint, error) {
 	if ipcConfig == "" {
 		return nil, errors.New("linqavowg: empty configuration")
 	}
@@ -104,6 +108,7 @@ func Start(ipcConfig string) (*Endpoint, error) {
 	}
 	// Installed before the tunnel comes up, so the first packet from the peer
 	// already has somewhere to go.
+	tunDevice.allowPrivateSubnets = allowPrivateSubnets
 	tunDevice.installForwarders()
 
 	// This endpoint runs on Android, whose default is StdNetBind. Choose it

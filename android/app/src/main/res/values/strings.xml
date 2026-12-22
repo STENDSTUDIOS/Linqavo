@@ -4,7 +4,10 @@
     <string name="local_network_body">Linqavo needs access to nearby devices to discover and pair with your computer and carry its traffic. Sharing is stopped. Allow Nearby devices in Android Settings, then return to continue.</string>
     <string name="local_network_settings">Open Settings</string>
     <string name="local_network_cancel">Cancel</string>
-    <string name="app_name">Linqavo</string>
+    <string name="app_name">Linqavo Subnets</string>
+    <string name="private_subnets_title">Private subnet routing</string>
+    <string name="private_subnets_description">Allow approved clients to access private IPv4 networks and Tailscale through this phone. Enable only for trusted devices.</string>
+    <string name="private_subnets_stop_first">Stop sharing to change this setting.</string>
 
     <!-- Home -->
     <string name="action_start">Share Internet</string>

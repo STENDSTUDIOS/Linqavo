@@ -39,6 +39,11 @@ class Settings(context: Context) {
         get() = prefs.getBoolean(KEY_ONBOARDED, false)
         set(value) = prefs.edit().putBoolean(KEY_ONBOARDED, value).apply()
 
+    /** Disabled by default. Affects the next sharing session only. */
+    var allowPrivateSubnets: Boolean
+        get() = prefs.getBoolean("allow_private_subnets", false)
+        set(value) { prefs.edit().putBoolean("allow_private_subnets", value).apply() }
+
     var maximumClients: Int
         get() = prefs.getInt("maximum_clients", 3).coerceIn(1,3)
         set(value) { require(value in 1..3); prefs.edit().putInt("maximum_clients", value).apply() }

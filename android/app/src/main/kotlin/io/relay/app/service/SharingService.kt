@@ -436,7 +436,7 @@ class SharingService : Service() {
             starting.ensureActive()
             if (!LocalNetworkAccess.granted(this)) { stopSharing(); return null }
             try {
-                forwarder.start(WgConfig.serverConfig(keys))
+                forwarder.start(WgConfig.serverConfig(keys), settings.allowPrivateSubnets)
             } catch (e: WgForwarderException) {
                 LocalLog.error(
                     LocalLog.Area.TUNNEL, "The WireGuard endpoint would not start",

@@ -48,6 +48,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.Text
+import androidx.compose.material3.Switch
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -133,6 +134,8 @@ fun HomeScreen(
     /** Opens Android's VPN screen, for the one warning that can name a setting. */
     onOpenVpnSettings: () -> Unit = {},
     onConnectMode: (() -> Unit)? = null,
+    allowPrivateSubnets: Boolean = false,
+    onSetAllowPrivateSubnets: (Boolean) -> Unit = {},
 ) {
     // Survives the crossfade between Connected and Reconnecting, and resets
     // whenever sharing stops: a new session starts with the code hidden.
@@ -147,6 +150,7 @@ fun HomeScreen(
             SettingsContent(
                 state, themeMode, logs, onSetTheme, onClearLogs, onShareLogs,
                 maximumClients, onSetMaximumClients, updateAvailable, onGetUpdate,
+                allowPrivateSubnets, onSetAllowPrivateSubnets,
             )
         } else {
             if (updateAvailable != null) UpdateBanner(updateAvailable, onGetUpdate)
@@ -1084,6 +1088,8 @@ internal fun SettingsContent(
     onSetMaximumClients: (Int) -> Unit,
     updateAvailable: String?,
     onGetUpdate: () -> Unit,
+    allowPrivateSubnets: Boolean = false,
+    onSetAllowPrivateSubnets: (Boolean) -> Unit = {},
 ) {
     val glass = LocalGlass.current
     Column(
@@ -1095,6 +1101,17 @@ internal fun SettingsContent(
                 maximumClients, state is ConnectionState.Idle || state is ConnectionState.Error,
                 onSetMaximumClients,
             )
+            val canChangeSubnetRouting = state is ConnectionState.Idle || state is ConnectionState.Error
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.private_subnets_title), style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(R.string.private_subnets_description), style = MaterialTheme.typography.labelSmall, color = glass.textSecondary)
+                    if (!canChangeSubnetRouting) Text(stringResource(R.string.private_subnets_stop_first), style = MaterialTheme.typography.labelSmall, color = glass.textSecondary)
+                }
+                val subnetLabel = stringResource(R.string.private_subnets_title)
+                Switch(checked = allowPrivateSubnets, onCheckedChange = onSetAllowPrivateSubnets, enabled = canChangeSubnetRouting,
+                    modifier = Modifier.semantics { contentDescription = subnetLabel })
+            }
             val host = when (state) {
                 is ConnectionState.Advertising -> "${state.payload.host}:${state.payload.port}"
                 is ConnectionState.Connected -> "${state.payload.host}:${state.payload.port}"

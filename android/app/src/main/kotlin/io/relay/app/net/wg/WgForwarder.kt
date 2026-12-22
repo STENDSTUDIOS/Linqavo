@@ -10,6 +10,11 @@ interface WgForwarder {
     /** Starts the endpoint; forwarded sockets use the phone's default network. */
     fun start(config: String)
 
+    fun start(config: String, allowPrivateSubnets: Boolean) {
+        if (allowPrivateSubnets) throw WgForwarderException("Private subnet forwarding is not supported by this backend")
+        start(config)
+    }
+
     fun enrollPeer(publicKey: String, name: String): String? = null
     fun enrollmentError(publicKey: String): String = ""
     fun setCapacity(capacity: Int): Boolean = false

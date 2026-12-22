@@ -19,7 +19,7 @@
         android:shortcutLongLabel="@string/shortcut_start_long">
         <intent
             android:action="io.relay.fork.action.START_SHARING"
-            android:targetPackage="io.relay.fork"
+            android:targetPackage="io.relay.fork.subnets"
             android:targetClass="io.relay.app.MainActivity" />
         <categories android:name="android.shortcut.conversation" />
     </shortcut>

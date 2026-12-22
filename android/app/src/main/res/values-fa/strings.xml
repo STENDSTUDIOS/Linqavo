@@ -4,7 +4,10 @@
     <string name="local_network_body">لینکاوو برای یافتن رایانه، جفت‌سازی و انتقال ترافیک آن به دسترسی به دستگاه‌های نزدیک نیاز دارد. اشتراک‌گذاری متوقف است. در تنظیمات اندروید دسترسی به دستگاه‌های نزدیک را مجاز کنید و برای ادامه بازگردید.</string>
     <string name="local_network_settings">باز کردن تنظیمات</string>
     <string name="local_network_cancel">لغو</string>
-    <string name="app_name">لینکاوو</string>
+    <string name="app_name">Linqavo Subnets</string>
+    <string name="private_subnets_title">مسیر‌یابی شبکه‌های خصوصی</string>
+    <string name="private_subnets_description">به دستگاه‌های تأییدشده اجازه دهید از طریق این تلفن به شبکه‌های خصوصی IPv4 و Tailscale دسترسی داشته باشند. فقط برای دستگاه‌های مورد اعتماد فعال کنید.</string>
+    <string name="private_subnets_stop_first">برای تغییر این تنظیم، اشتراک‌گذاری را متوقف کنید.</string>
 
     <!-- Home -->
     <string name="action_start">اشتراک‌گذاری اینترنت</string>

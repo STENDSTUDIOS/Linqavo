@@ -29,6 +29,11 @@ var (
 // change is a single call rather than a stop/start the caller has to sequence
 // correctly.
 func StartEndpoint(ipcConfig string) error {
+	return StartEndpointWithPrivateSubnets(ipcConfig, false)
+}
+
+// StartEndpointWithPrivateSubnets permits private IPv4 routes for this session only.
+func StartEndpointWithPrivateSubnets(ipcConfig string, allowPrivateSubnets bool) error {
 	activeMu.Lock()
 	defer activeMu.Unlock()
 
@@ -37,7 +42,7 @@ func StartEndpoint(ipcConfig string) error {
 		active = nil
 	}
 
-	endpoint, err := Start(ipcConfig)
+	endpoint, err := startWithPrivateSubnets(ipcConfig, allowPrivateSubnets)
 	if err != nil {
 		return err
 	}
