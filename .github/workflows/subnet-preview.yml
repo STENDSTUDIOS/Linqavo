@@ -24,6 +24,7 @@ jobs:
       - name: Verify opt-in and default isolation
         working-directory: wg
         run: go test . -run '^Test(DestinationIsolation|PrivateSubnetOptIn)$' -count=1
+      - uses: android-actions/setup-android@v3
       - name: Prepare Android toolchain
         run: |
           sdkmanager --install "platforms;android-37" "ndk;27.0.12077973"
